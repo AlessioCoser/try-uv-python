@@ -1,6 +1,5 @@
 """Tests for the web endpoints."""
 
-from typing import cast
 from unittest.mock import Mock
 
 from litestar.testing import TestClient
@@ -10,19 +9,17 @@ from src.quote import Quote
 from src.quote_repository import QuotesRepository
 
 
-# def test_quote_endpoint_returns_html_response():
-#     mockQuotesRepo = cast(QuotesRepository, Mock())
-#     mockQuotesRepo.get_all_quotes = Mock()
-#     mockQuotesRepo.get_all_quotes.return_value = [
-#         Quote(text="Test quote", reference="https://example.com/")
-#     ]
-#     app = bootstrap_app(quotes_repository=lambda: mockQuotesRepo)
-#     # app = bootstrap_app()
-#
-#     with TestClient(app=app) as client:
-#         response = client.get("/quote")
-#         assert response.status_code == 200
-#         assert "text/html" in response.headers.get("content-type", "")
+def test_quote_endpoint_returns_html_response():
+    mockQuotesRepo: QuotesRepository = Mock(spec=QuotesRepository)
+    mockQuotesRepo.get_all_quotes.return_value = [
+        Quote(text="Test quote", reference="https://example.com/")
+    ]
+    app = bootstrap_app(quotes_repository=lambda: mockQuotesRepo)
+
+    with TestClient(app=app) as client:
+        response = client.get("/quote")
+        assert response.status_code == 200
+        assert "text/html" in response.headers.get("content-type", "")
 
 
 # def test_quote_endpoint_returns_complete_html_document():

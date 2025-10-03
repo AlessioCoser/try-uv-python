@@ -1,7 +1,6 @@
 from litestar import Controller, Response, get
 
-from src.get_random_quote_usecase import GetAllQuotes, GetRandomQuoteUseCase
-from src.quote import Quote
+from src.get_random_quote_usecase import GetRandomQuoteUseCase
 from src.quote_repository import QuotesRepository
 
 

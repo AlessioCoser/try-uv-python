@@ -10,16 +10,6 @@ from src.quote_repository import QuotesRepository
 from src.some_api_controller import SomeApiController
 
 
-def build_deps(
-    incrementer: Callable[[], Incrementer] = lambda: Incrementer(3),
-    quotes_repository: Callable[[], QuotesRepository] = QuotesRepository,
-):
-    return {
-        "incrementer": Provide(incrementer),
-        "quotes_repository": Provide(quotes_repository),
-    }
-
-
 def bootstrap_app(
     incrementer: Callable[[], Incrementer] = lambda: Incrementer(3),
     quotes_repository: Callable[[], QuotesRepository] = QuotesRepository,
